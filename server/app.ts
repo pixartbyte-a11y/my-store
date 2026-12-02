@@ -1,9 +1,15 @@
 import { Elysia } from "elysia";
+import { openapi } from "@elysia/openapi";
+
+import { auth } from "@/lib/auth";
+import { meRoutes } from "./me";
 import { productRoutes } from "./products";
 
 // API ทั้งหมดของร้านอยู่ใน instance นี้ตัวเดียว
 // prefix ต้องตรงกับโฟลเดอร์ app/api/ ที่ Next ส่ง request เข้ามา
 export const app = new Elysia({ prefix: "/api" })
+  .use(openapi())
+  .mount(auth.handler) // สมัคร / เข้าสู่ระบบ / ออก / ตรวจว่าใครเข้ามา
   .get("/health", () => ({
     ok: true,
     message: "Server is running",
@@ -14,4 +20,5 @@ export const app = new Elysia({ prefix: "/api" })
     message: "Welcome to my-store API",
     name: "my-store",
   }))
+  .use(meRoutes)
   .use(productRoutes);
