@@ -13,7 +13,7 @@ import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 import { Button } from "@/components/ui/button";
 
-type Me = { id: string; name: string; email: string };
+type Me = { id: string; name: string; email: string , image?: string | null };
 type Mode = "sign-in" | "sign-up";
 
 // Better Auth ตอบ error เป็นรหัสภาษาอังกฤษ แปลงเป็นข้อความที่ลูกค้าอ่านรู้เรื่อง
@@ -138,7 +138,7 @@ export default function AccountPage() {
               กำลังโหลด…
             </p>
           ) : me ? (
-            <AuthPanel title={`สวัสดี คุณ${me.name}`} description={me.email}>
+            <AuthPanel title={`สวัสดี คุณ${me.name}`} description={me.email} imageUrl={me.image}>
               {error && (
                 <div className="mb-4">
                   <FormError>{error}</FormError>
